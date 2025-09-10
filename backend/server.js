@@ -1,3 +1,5 @@
+require('dotenv').config()
+
 const express = require('express')
 const mongoose = require('mongoose')
 const cors = require('cors')
@@ -18,7 +20,7 @@ app.use('/todo',taskRoutes)
 app.use('/user',userRoutes)
 
 try {
-  mongoose.connect('mongodb://localhost:27017/TodoApp')
+  mongoose.connect(process.env.MONGO_URI)
   console.log("MongoDB Connected")
 } catch (e) {
   console.log(e.message)

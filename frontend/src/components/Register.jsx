@@ -33,7 +33,6 @@ export default function Register() {
 
   const handleRegister = (e) => {
     e.preventDefault();
-    console.log(name, email, password);
     if (name != "" || email != "" || password != "") {
       const data = {
         name: name,

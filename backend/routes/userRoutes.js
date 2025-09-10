@@ -1,9 +1,13 @@
 const express = require('express')
+const bcrypt = require('bcrypt')
 const User = require('../model/User')
 
 const router = express.Router()
 
 router.post('/register', async (req,res) => {
+  const hashed = await bcrypt.hash(req.body.password,10)
+  req.body.password = hashed
+  console.log(req.body.password)
   try {
     const user = await User.create(req.body)
     res.status(200).json(user)
@@ -18,7 +22,7 @@ router.post(`/login`, async (req,res) => {
     const {email,password} = req.body
     const user = await User.findOne({email: email})
       if(user){
-        if(user.password === password){
+        if(await bcrypt.compare(password,user.password)){
           res.json("success")
         }else{
           res.json("Incorrect Password")
