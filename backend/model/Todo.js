@@ -10,6 +10,13 @@ const todoSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    user:{
+      type: String,
+      default: "Unknown"
+    },
+    user_id:{
+      type: String,
+    }
   },
   {
     timestamps: true,

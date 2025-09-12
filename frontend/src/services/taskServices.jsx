@@ -2,9 +2,15 @@ import axios from "axios";
 
 const api = 'http://localhost:3000/'
 
+const getAuthHeader = () => {
+  const user = JSON.parse(localStorage.getItem('user'));
+  const token = user ? user.token : null;
+  return { Authorization:`Bearer ${token}`};
+}
+
 export const deleteTask = async (id)=>{
   try {
-    await axios.delete(`${api}todo/${id}`)  
+    await axios.delete(`${api}todo/${id}`,{headers: getAuthHeader()})  
   } catch (error) {
     console.log(error.message)
   }
@@ -13,7 +19,7 @@ export const deleteTask = async (id)=>{
 
 export const addTask = async (data) =>{
   try {
-    await axios.post(`${api}todo`,data)  
+    await axios.post(`${api}todo`,data,{headers: getAuthHeader()})  
   } catch (error) {
     console.log(error.message)
   }
@@ -23,7 +29,7 @@ export const addTask = async (data) =>{
 export const updateTask = async (id,data) =>{
   try {
     // console.log(data)
-    await axios.put(`${api}todo/${id}`,data)  
+    await axios.put(`${api}todo/${id}`,data,{headers: getAuthHeader()})  
   } catch (error) {
     console.log(error.message)
   }

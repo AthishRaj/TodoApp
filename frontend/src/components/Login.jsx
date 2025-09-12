@@ -15,8 +15,8 @@ export default function Login() {
     if (email != "" && password != "") {
       const data = { email: email, password: password };
       const res = await logUser(data);
-      console.log(res)
-      if (res=="success"){
+      if (res.message=="success"){
+        localStorage.setItem('user',JSON.stringify({name:res.name,id:res.id,token:res.token}))
          navigate("/todo");
       }else{
         setmessage(res)
@@ -45,8 +45,9 @@ export default function Login() {
           <label>PASSWORD</label>
           <input
             className="border"
-            type="text"
+            type="password"
             name="password"
+            autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />

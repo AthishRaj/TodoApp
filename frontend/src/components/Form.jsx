@@ -10,7 +10,8 @@ export default function Form({ refresh }) {
   }
   const handleAdd = async (e) => {
     e.preventDefault();
-    const data = { title }
+    const user = JSON.parse(localStorage.getItem('user'))
+    const data = { title:title,user:user.name,user_id:user.id }
     if (title.trim() !== null) {
       addTask(data);
       refresh();
